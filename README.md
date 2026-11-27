@@ -98,6 +98,7 @@ https://medi-share.grassrootslabs.com/*
 5. Use `302!` for root or wildcard campaign redirects unless the destination is confirmed permanent.
 6. Keep the `/*` fallback in `netlify.toml` last and do not add subdomain-specific rules there.
 7. If adding a new subdomain, confirm DNS points to `grassrootslabs.netlify.app` and Netlify has provisioned HTTPS for the hostname.
+8. Every redirect needs a `url=:url` twin directly above it that drops the legacy `url` parameter and adds `?source=<partner>` to the destination. The WAF blocks outside links in a `url` parameter.
 
 ## Verification
 
@@ -108,6 +109,7 @@ node scripts/verify-altrua-redirects.mjs
 node scripts/verify-provider-redirects.mjs
 node scripts/verify-medi-share-redirects.mjs
 node scripts/verify-impact-health-redirects.mjs
+node scripts/verify-legacy-url-param.mjs
 ```
 
 Run all checks:
@@ -117,6 +119,7 @@ node scripts/verify-altrua-redirects.mjs
 node scripts/verify-provider-redirects.mjs
 node scripts/verify-medi-share-redirects.mjs
 node scripts/verify-impact-health-redirects.mjs
+node scripts/verify-legacy-url-param.mjs
 ```
 
 If a newly pointed subdomain fails with a TLS certificate error, check the Netlify site domain settings and renew or provision the certificate for that hostname.

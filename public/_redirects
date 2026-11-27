@@ -1,25 +1,46 @@
+# Each rule has a "url=" twin directly above it. The twin drops the legacy Makeswift
+# "url" parameter (old partner links carry it) and adds a fixed source= value instead.
+# Without this, Netlify passes url= through to www, where the WAF (OWASP rule 931130)
+# blocks the visitor with a 403. Links without url= use the original rules unchanged.
+
 # Impact Health redirects
-https://impacthealthsharing.grassrootslabs.com/  https://www.grassrootslabs.com/impact-health-members  302!
-https://impacthealthsharing.grassrootslabs.com/* https://www.grassrootslabs.com/impact-health-members  302!
+https://impacthealthsharing.grassrootslabs.com/  url=:url https://www.grassrootslabs.com/impact-health-members?source=impact-health  302!
+https://impacthealthsharing.grassrootslabs.com/           https://www.grassrootslabs.com/impact-health-members                        302!
+https://impacthealthsharing.grassrootslabs.com/* url=:url https://www.grassrootslabs.com/impact-health-members?source=impact-health  302!
+https://impacthealthsharing.grassrootslabs.com/*          https://www.grassrootslabs.com/impact-health-members                        302!
 
 # Altrua redirects
-https://altrua.grassrootslabs.com/members    https://www.grassrootslabs.com/ahs-members       301!
-https://altrua.grassrootslabs.com/enrollment https://www.grassrootslabs.com/ahs-enrollment    301!
-https://altrua.grassrootslabs.com/providers  https://www.grassrootslabs.com/altrua-providers  301!
-https://altrua.grassrootslabs.com/           https://www.grassrootslabs.com/ahs-members       302!
-https://altrua.grassrootslabs.com/*          https://www.grassrootslabs.com/ahs-members       302!
+https://altrua.grassrootslabs.com/members    url=:url https://www.grassrootslabs.com/ahs-members?source=altrua       301!
+https://altrua.grassrootslabs.com/members             https://www.grassrootslabs.com/ahs-members                     301!
+https://altrua.grassrootslabs.com/enrollment url=:url https://www.grassrootslabs.com/ahs-enrollment?source=altrua    301!
+https://altrua.grassrootslabs.com/enrollment          https://www.grassrootslabs.com/ahs-enrollment                  301!
+https://altrua.grassrootslabs.com/providers  url=:url https://www.grassrootslabs.com/altrua-providers?source=altrua  301!
+https://altrua.grassrootslabs.com/providers           https://www.grassrootslabs.com/altrua-providers                301!
+https://altrua.grassrootslabs.com/           url=:url https://www.grassrootslabs.com/ahs-members?source=altrua       302!
+https://altrua.grassrootslabs.com/                    https://www.grassrootslabs.com/ahs-members                     302!
+https://altrua.grassrootslabs.com/*          url=:url https://www.grassrootslabs.com/ahs-members?source=altrua       302!
+https://altrua.grassrootslabs.com/*                   https://www.grassrootslabs.com/ahs-members                     302!
 
 # Provider Office redirects
-https://providers.grassrootslabs.com/sq2                  https://www.grassrootslabs.com/sq2-members                  301!
-https://providers.grassrootslabs.com/birthingwaymidwifery https://www.grassrootslabs.com/birthing-way-midwifery       301!
-https://providers.grassrootslabs.com/seacoastwholehealth  https://www.grassrootslabs.com/seacoast-members             301!
-https://providers.grassrootslabs.com/tnawc                https://www.grassrootslabs.com/tnawc                        301!
-https://providers.grassrootslabs.com/                     https://www.grassrootslabs.com/providers                    302!
-https://providers.grassrootslabs.com/*                    https://www.grassrootslabs.com/providers                    302!
+https://providers.grassrootslabs.com/sq2                  url=:url https://www.grassrootslabs.com/sq2-members?source=providers             301!
+https://providers.grassrootslabs.com/sq2                           https://www.grassrootslabs.com/sq2-members                              301!
+https://providers.grassrootslabs.com/birthingwaymidwifery url=:url https://www.grassrootslabs.com/birthing-way-midwifery?source=providers  301!
+https://providers.grassrootslabs.com/birthingwaymidwifery          https://www.grassrootslabs.com/birthing-way-midwifery                   301!
+https://providers.grassrootslabs.com/seacoastwholehealth  url=:url https://www.grassrootslabs.com/seacoast-members?source=providers        301!
+https://providers.grassrootslabs.com/seacoastwholehealth           https://www.grassrootslabs.com/seacoast-members                         301!
+https://providers.grassrootslabs.com/tnawc                url=:url https://www.grassrootslabs.com/tnawc?source=providers                   301!
+https://providers.grassrootslabs.com/tnawc                         https://www.grassrootslabs.com/tnawc                                    301!
+https://providers.grassrootslabs.com/                     url=:url https://www.grassrootslabs.com/providers?source=providers               302!
+https://providers.grassrootslabs.com/                              https://www.grassrootslabs.com/providers                                302!
+https://providers.grassrootslabs.com/*                    url=:url https://www.grassrootslabs.com/providers?source=providers               302!
+https://providers.grassrootslabs.com/*                             https://www.grassrootslabs.com/providers                                302!
 
 # Medi-Share redirects
-https://medi-share.grassrootslabs.com/members https://www.grassrootslabs.com/medi-share-members             301!
-https://medi-share.grassrootslabs.com/hpp     https://www.grassrootslabs.com/medi-share-health-partnership  301!
-https://medi-share.grassrootslabs.com/        https://www.grassrootslabs.com/medi-share-members             302!
-https://medi-share.grassrootslabs.com/*       https://www.grassrootslabs.com/medi-share-members             302!
-
+https://medi-share.grassrootslabs.com/members url=:url https://www.grassrootslabs.com/medi-share-members?source=medi-share             301!
+https://medi-share.grassrootslabs.com/members          https://www.grassrootslabs.com/medi-share-members                               301!
+https://medi-share.grassrootslabs.com/hpp     url=:url https://www.grassrootslabs.com/medi-share-health-partnership?source=medi-share  301!
+https://medi-share.grassrootslabs.com/hpp              https://www.grassrootslabs.com/medi-share-health-partnership                    301!
+https://medi-share.grassrootslabs.com/        url=:url https://www.grassrootslabs.com/medi-share-members?source=medi-share             302!
+https://medi-share.grassrootslabs.com/                 https://www.grassrootslabs.com/medi-share-members                               302!
+https://medi-share.grassrootslabs.com/*       url=:url https://www.grassrootslabs.com/medi-share-members?source=medi-share             302!
+https://medi-share.grassrootslabs.com/*                https://www.grassrootslabs.com/medi-share-members                               302!
